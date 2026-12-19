@@ -52,6 +52,7 @@ public class UserDAODb implements UserDAO {
 
     /**
      * method finds a user if they exist in the database
+     * Keeping it just like this because we can use it for creating a user to check if the user already exists in the database or not
      * @param email is a string representing a users email address
      * @return Optional containing the User if found, or empty if not
      */

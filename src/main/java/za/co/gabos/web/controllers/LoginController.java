@@ -21,6 +21,7 @@ public class LoginController {
 
     public void login(Context ctx){
         String email = ctx.formParam("email");
+        String password = ctx.formParam("password");
         Optional<User> user = userDAO.findByEmail(email);
 
         if (user.isEmpty()){
@@ -28,8 +29,11 @@ public class LoginController {
             return;
         }
 
-        ctx.sessionAttribute("user", user.get());
-        ctx.redirect("/expense");
+        if (user.isPresent() && user.get().getPassword().equals(password)) {
+
+            ctx.sessionAttribute("user", user.get());
+            ctx.redirect("/expense");
+        }
     }
 
 

@@ -3,6 +3,7 @@ package za.co.gabos.user;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class UserTest {
@@ -19,6 +20,11 @@ public class UserTest {
         assertThrows(IllegalArgumentException.class, () -> {
             new User(null, "passsword123");
         });
+    }
+
+    @Test
+    void userEmailGetterMethodk(){
+        assertEquals("testUser1@gmail.com", user1.getEmail());
     }
 
 
