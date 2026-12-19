@@ -30,9 +30,10 @@ public class LoginController {
         }
 
         if (user.isPresent() && user.get().getPassword().equals(password)) {
-
             ctx.sessionAttribute("user", user.get());
             ctx.redirect("/expense");
+        } else{
+            ctx.render("login.html", Map.of("error", "password or user not found"));
         }
     }
 
