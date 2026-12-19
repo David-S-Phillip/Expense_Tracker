@@ -17,7 +17,7 @@ public interface UserDAO {
     User createUser(User user);
 
     /**
-     * Retrieves a user by their email --> this method signature warns you that the user might not exist and we should check for .isEmpty() during javalin routing
+     * Retrieves a user by their email --> this method signature warns you that the user might not exist and we should check for .isEmpty() during javalin routing V1.0.0 Will upgrade to store passwords as well ?
      * @param email is a string representing a users email address
      * @return a User instance wrapped in a Optional
      */
