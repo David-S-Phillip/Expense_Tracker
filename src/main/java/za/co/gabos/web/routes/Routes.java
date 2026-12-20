@@ -11,6 +11,7 @@ import za.co.gabos.web.controllers.RegisterController;
 public class Routes {
     public static final String LOGIN_PAGE = "/login";
     public static final String EXPENSES_PAGE = "/expense";
+    public static final String REGISTRATION_PAGE = "/register";
 
     public static void configure(Javalin app, Database db){
         UserDAO userDao = new UserDAODb(db);
@@ -23,8 +24,8 @@ public class Routes {
         app.post(LOGIN_PAGE, loginController::login);
 
         app.get(EXPENSES_PAGE, expensesController::view);
-        app.get("/register", registerController::view);
-        app.post("/register", registerController::register);
+        app.get(REGISTRATION_PAGE, registerController::view);
+        app.post(REGISTRATION_PAGE, registerController::register);
 
 
     }
