@@ -9,7 +9,7 @@ import java.util.Map;
 
 import static org.mockito.Mockito.*;
 
-class ExpensesControllerTest {
+class ExpenseControllerTest {
 
     private Context ctx;
     private ExpensesController controller;

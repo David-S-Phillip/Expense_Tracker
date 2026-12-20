@@ -7,10 +7,26 @@ import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 import za.co.gabos.persistance.Database;
 import za.co.gabos.web.routes.Routes;
 
+/**
+ * This is the runner class we use this class to start up the server
+ * start the thymeleaf engine
+ * we tell it where the HTML files are located 'resolver.setPrefix' --> tells thymeleaf to look inside src/main/resources/ folder
+ * After creating the paths we hand it to the thymeleaf engine
+ */
 public class App {
     private final Javalin server;
     private final Database db = new Database("jdbc:sqlite:expense_tracker.db");
 
+    /**
+     * Starts the Thymeleaf engine
+     * ClassLoaderTemplateResolver --> this knows that our HTML files are inside src/main/resources the class path
+     * 'resolver.setPrefix' attaches the location of a subfolder inside src/main/resources
+     * After that we create the engine and hand it the location of the HTML files
+     * We reference the attribute of javalin and tell it all the static files in this case our css file is located in the src/main/resources/public folder
+     * we give javalin the Thymeleaf engine
+     * We hand our routes, basically the responses to HTTP request and what controller and methods in that controller will be called
+     * P.S bruv this is the constructor DUM DUM DUM!!!
+     */
     public App() {
         ClassLoaderTemplateResolver resolver = new ClassLoaderTemplateResolver();
         resolver.setPrefix("/templates/");
