@@ -28,6 +28,7 @@ public class App {
      * P.S bruv this is the constructor DUM DUM DUM!!!
      */
     public App() {
+        db.initializeDatabase();
         ClassLoaderTemplateResolver resolver = new ClassLoaderTemplateResolver();
         resolver.setPrefix("/templates/");
         resolver.setSuffix(".html");

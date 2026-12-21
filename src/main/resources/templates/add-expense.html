@@ -7,7 +7,7 @@
 <body>
 <h1>Add Expense</h1>
 
-<form th:action="@{/expenses}" method="post">
+<form th:action="@{/expense}" method="post">
     <div>
         <label for="description">Description:</label>
         <input type="text" id="description" name="description" required>
@@ -31,6 +31,6 @@
     <button type="submit">Save Expense</button>
 </form>
 
-<p><a th:href="@{/expenses}">Back to Expenses</a></p>
+<p><a th:href="@{/expense}">Back to Expenses</a></p>
 </body>
 </html>

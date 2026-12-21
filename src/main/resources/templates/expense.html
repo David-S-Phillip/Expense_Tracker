@@ -9,7 +9,7 @@
 
 <nav>
     <p>
-        <a th:href="@{/expenses/add}">Add Expense</a> |
+        <a th:href="@{/expense/add}">Add Expense</a> |
         <a th:href="@{/logout}">Logout</a>
     </p>
 </nav>
@@ -35,7 +35,7 @@
         <td th:text="${expense.categoryId}">1</td>
         <td th:text="${#numbers.formatDecimal(expense.amount, 1, 2)}">50.00</td>
         <td>
-            <form th:action="@{/expenses/{id}/delete(id=${expense.id})}" method="post">
+            <form th:action="@{/expense/{id}/delete(id=${expense.id})}" method="post">
                 <button type="submit">Delete</button>
             </form>
         </td>
