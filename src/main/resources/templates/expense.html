@@ -10,8 +10,10 @@
 <nav>
     <p>
         <a th:href="@{/expense/add}">Add Expense</a> |
-        <a th:href="@{/logout}">Logout</a>
     </p>
+    <form th:action="@{/logout}" method = "post">
+        <button type="submit">Logout</button>
+    </form>
 </nav>
 
 <div th:if="${#lists.isEmpty(expenses)}">

@@ -16,6 +16,8 @@ public class Routes {
     public static final String REGISTRATION_PAGE = "/register";
     public static final String ADD_EXPENSE_PAGE = "/expense/add";
     public static final String DELETE_EXPENSE = "/expense/{id}/delete";
+    public static final String LOGOUT_PAGE = "/logout";
+
 
     public static void configure(Javalin app, Database db){
         UserDAO userDao = new UserDAODb(db);
@@ -38,7 +40,7 @@ public class Routes {
         app.post(EXPENSES_PAGE, expensesController::create);
         app.post(DELETE_EXPENSE, expensesController::delete);
 
-
+        app.post(LOGOUT_PAGE, loginController::logout);
     }
 
     // 1. Existing callers (like old tests or App.java) still work untouched:
