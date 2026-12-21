@@ -6,5 +6,41 @@
 </head>
 <body>
 <h1 th:text="'Welcome, ' + ${email}">Welcome</h1>
+
+<nav>
+    <p>
+        <a th:href="@{/expense/add}">Add Expense</a> |
+        <a th:href="@{/logout}">Logout</a>
+    </p>
+</nav>
+
+<div th:if="${#lists.isEmpty(expenses)}">
+    <p>No expenses recorded yet.</p>
+</div>
+
+<table th:unless="${#lists.isEmpty(expenses)}" border="1" cellpadding="6">
+    <thead>
+    <tr>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Category ID</th>
+        <th>Amount</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="expense : ${expenses}">
+        <td th:text="${expense.date}">2026-12-21</td>
+        <td th:text="${expense.description}">Lunch</td>
+        <td th:text="${expense.categoryId}">1</td>
+        <td th:text="${#numbers.formatDecimal(expense.amount, 1, 2)}">50.00</td>
+        <td>
+            <form th:action="@{/expense/{id}/delete(id=${expense.id})}" method="post">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
 </body>
 </html>

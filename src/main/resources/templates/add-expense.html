@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Expense</title>
+</head>
+<body>
+<h1>Add Expense</h1>
+
+<form th:action="@{/expense}" method="post">
+    <div>
+        <label for="description">Description:</label>
+        <input type="text" id="description" name="description" required>
+    </div>
+
+    <div>
+        <label for="amount">Amount:</label>
+        <input type="number" id="amount" name="amount" step="0.01" min="0.01" required>
+    </div>
+
+    <div>
+        <label for="category_id">Category ID:</label>
+        <input type="number" id="category_id" name="category_id" min="1" required>
+    </div>
+
+    <div>
+        <label for="expense_date">Date:</label>
+        <input type="date" id="expense_date" name="expense_date" required>
+    </div>
+
+    <button type="submit">Save Expense</button>
+</form>
+
+<p><a th:href="@{/expense}">Back to Expenses</a></p>
+</body>
+</html>

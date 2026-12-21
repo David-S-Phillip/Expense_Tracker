@@ -2,6 +2,8 @@ package za.co.gabos.web.routes;
 
 import io.javalin.Javalin;
 import za.co.gabos.persistance.Database;
+import za.co.gabos.persistance.expensePersistance.ExpenseDAO;
+import za.co.gabos.persistance.expensePersistance.ExpenseDAODb;
 import za.co.gabos.persistance.userPersistance.UserDAO;
 import za.co.gabos.persistance.userPersistance.UserDAODb;
 import za.co.gabos.web.controllers.ExpensesController;
@@ -12,20 +14,29 @@ public class Routes {
     public static final String LOGIN_PAGE = "/login";
     public static final String EXPENSES_PAGE = "/expense";
     public static final String REGISTRATION_PAGE = "/register";
+    public static final String ADD_EXPENSE_PAGE = "/expense/add";
+    public static final String DELETE_EXPENSE = "/expense/{id}/delete";
 
     public static void configure(Javalin app, Database db){
         UserDAO userDao = new UserDAODb(db);
+        ExpenseDAO expenseDao = new ExpenseDAODb(db);
+
         LoginController loginController = new LoginController(userDao);
-        ExpensesController expensesController = new ExpensesController();
+        ExpensesController expensesController = new ExpensesController(expenseDao);
         RegisterController registerController = new RegisterController(userDao);
 
         app.get("/", ctx -> ctx.redirect(LOGIN_PAGE));
         app.get(LOGIN_PAGE, loginController::view);
         app.post(LOGIN_PAGE, loginController::login);
 
-        app.get(EXPENSES_PAGE, expensesController::view);
+//        app.get(EXPENSES_PAGE, expensesController::view);
         app.get(REGISTRATION_PAGE, registerController::view);
         app.post(REGISTRATION_PAGE, registerController::register);
+
+        app.get(EXPENSES_PAGE, expensesController::view);
+        app.get(ADD_EXPENSE_PAGE, expensesController::showAddForm);
+        app.post(EXPENSES_PAGE, expensesController::create);
+        app.post(DELETE_EXPENSE, expensesController::delete);
 
 
     }
