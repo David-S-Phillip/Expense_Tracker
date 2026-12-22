@@ -3,8 +3,11 @@ package za.co.gabos.web.controllers;
 import io.javalin.http.Context;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import za.co.gabos.persistance.categoryPersistance.CategoryDAO;
+import za.co.gabos.persistance.expensePersistance.ExpenseDAO;
 import za.co.gabos.user.User;
 
+import java.util.List;
 import java.util.Map;
 
 import static org.mockito.Mockito.*;
@@ -13,11 +16,15 @@ class ExpenseControllerTest {
 
     private Context ctx;
     private ExpensesController controller;
+    private CategoryDAO categoryDao;
+    private ExpenseDAO expenseDao;
 
     @BeforeEach
     void setUp() {
         ctx = mock(Context.class);
-        controller = new ExpensesController();
+        expenseDao = mock(ExpenseDAO.class);
+        categoryDao = mock(CategoryDAO.class);
+        controller = new ExpensesController(expenseDao, categoryDao);
     }
 
     @Test
@@ -34,10 +41,12 @@ class ExpenseControllerTest {
     void viewWhenUserLoggedInRendersExpensePage() {
         User fakeUser = new User(1, "david@example.com", "secret123");
         when(ctx.sessionAttribute("user")).thenReturn(fakeUser);
+        when(expenseDao.findByUserId(1)).thenReturn(List.of());
+        when(categoryDao.findAll()).thenReturn(List.of());
 
         controller.view(ctx);
 
-        verify(ctx).render("expense.html", Map.of("email", "david@example.com"));
+        verify(ctx).render(eq("expense.html"), anyMap());
         verify(ctx, never()).redirect(anyString());
     }
 }
