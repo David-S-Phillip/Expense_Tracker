@@ -1,11 +1,14 @@
 package za.co.gabos.web.controllers;
 
 import io.javalin.http.Context;
+import za.co.gabos.category.Category;
 import za.co.gabos.expense.Expense;
+import za.co.gabos.persistance.categoryPersistance.CategoryDAO;
 import za.co.gabos.persistance.expensePersistance.ExpenseDAO;
 import za.co.gabos.user.User;
 
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -16,9 +19,11 @@ import java.util.Optional;
 public class ExpensesController {
 
     private final ExpenseDAO expenseDAO;
+    private final CategoryDAO categoryDAO;
 
-    public ExpensesController(ExpenseDAO expenseDAO){
+    public ExpensesController(ExpenseDAO expenseDAO, CategoryDAO categoryDAO){
         this.expenseDAO = expenseDAO;
+        this.categoryDAO = categoryDAO;
     }
 
     /**
@@ -36,13 +41,20 @@ public class ExpensesController {
         }
 
         List<Expense> expenses = expenseDAO.findByUserId(currentUser.getId());
+        List<Category> categories = categoryDAO.findAll();
+
+
+        Map<Integer, String> categoryNames = new HashMap<>();
+        for (Category category : categories) {
+            categoryNames.put(category.getId(), category.getName());
+        }
 
         ctx.render("expense.html", Map.of(
                 "email", currentUser.getEmail(),
-                "expenses", expenses
+                "expenses", expenses,
+                "categoryNames", categoryNames
         ));
 
-        ctx.render("expense.html", Map.of("email", currentUser.getEmail()));
     }
 
     /**
@@ -58,7 +70,8 @@ public class ExpensesController {
             return;
         }
 
-        ctx.render("add-expense.html");
+        List<Category> categories = categoryDAO.findAll();
+        ctx.render("add-expense.html", Map.of("categories", categories));
     }
 
     /**
