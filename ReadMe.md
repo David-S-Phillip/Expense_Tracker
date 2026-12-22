@@ -108,3 +108,4 @@ Make use of MVC pattern, understanding server side generation with the help of t
     2. The controller reads the form data and checks it against the database via the `UserDAO`.
     3. If valid, the server stores the user in the session and redirects to `/expense`, where their expenses are fetched using the user's ID (linked via a foreign key in SQLite).
 - **`JSESSIONID` & cookies:** When a session starts, the server sends back a `JSESSIONID` cookie—basically a session key. On every request after that, the browser automatically attaches that cookie so the server knows which logged-in user is making the request.
+- **Dependency injection (constructor injection):** Instead of controllers creating their own `new ExpenseDAODb()` inside the class, I pass the DAO interfaces in through the constructor. That keeps the classes loosely coupled and makes them much easier to test or swap out later.
