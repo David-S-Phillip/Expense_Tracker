@@ -1,0 +1,110 @@
+# Expense Tracker
+
+Welcome, fellow struggling individual—it is I, yourself. Since we are in the Matrix and due to ongoing strikes and looting the red and blue pills are out of stock, don't fear: we have another choice... **called Reality.**
+
+This project was meant to track my spending habits, but as life goes, self-control is much more difficult to master than tracking expenses.
+
+I built this to understand API endpoints, how HTTP requests work, and the difference between sending data in a `GET` request versus a `POST` request. What started as something simple quickly made me realise that even a "basic" login screen takes a lot of work to get right.
+Make use of MVC pattern, understanding server side generation with the help of thymeleaf and the DAO Pattern, server-side rendering.
+
+> **Security Note (V1):** In V1, data is persisted in plain text so anyone inspecting the database can see your username and password. **Please do not use your real credentials!** Password hashing is planned for V1.1.
+
+## Tech Stack
+* **Language:** Java
+* **Web Framework:** Javalin
+* **Templating (SSR):** Thymeleaf
+* **Database:** SQLite (JDBC)
+* **Build Tool:** Maven
+* **Testing:** JUnit 5 & JavalinTest
+
+## File Structure
+```
+.
+└── src/
+├── main/
+│   ├── java
+│   ├── resources/
+│   │   ├── public/
+│   │   │   └── css/
+│   │   │       └── style.css
+│   │   ├── templates/
+│   │   │   ├── add-expense.html
+│   │   │   ├── expense.html
+│   │   │   ├── login.html
+│   │   │   └── register.html
+│   │   └── schema.sql
+│   └── za/
+│       └── co/
+│           ├── gabos/
+│           │   ├── category/
+│           │   │   └── Category.java
+│           │   ├── expense/
+│           │   │   └── Expense.java
+│           │   ├── persistance/
+│           │   │   ├── categoryPersistance/
+│           │   │   │   ├── CategoryDAO.java --> Interface
+│           │   │   │   └── CategoryDAODb.java
+│           │   │   ├── expensePersistance/
+│           │   │   │   ├── ExpenseDAO.java --> Interface
+│           │   │   │   └── ExpenseDAODb.java
+│           │   │   ├── userPersistance/
+│           │   │   │   ├── UserDAO.java --> Interface
+│           │   │   │   └── UserDAODb.java
+│           │   │   └── Database.java --> Creates the JDBC connection, initialises the schema.sql
+│           │   ├── user/
+│           │   │   └── User.java
+│           │   └── web/
+│           │       ├── controllers --> Responsible for creating responses for HTML REQUESTS, in this Porject only POST and GET requests/
+│           │       │   ├── ExpensesController.java
+│           │       │   ├── LoginController.java
+│           │       │   └── RegisterController.java
+│           │       ├── routes --> We state our endpoints here and call methods from our controller classes as a response/
+│           │       │   └── Routes.java
+│           │       └── server/
+│           │           └── Server.java --> Javalin is born here, tell it where our html files are and offer thymeleaf as a sacrifice
+│           └── App.java
+└── test/
+└── za/
+└── co/
+├── gabos
+├── persistance/
+│   ├── categoryPersistance/
+│   │   └── CategoryDAODbTest.java
+│   ├── expensePersistance/
+│   │   └── expenseDAODbTest.java
+│   └── userPersistance/
+│       └── UserDAODbTest.java
+├── user/
+│   └── UserTest.java
+├── web/
+│   └── controllers/
+│       ├── ExpenseControllerTest.java
+│       ├── LoginControllerTest.java
+│       └── RegisterCoontrollerTest.java
+└── routes/
+└── RoutesTest.java
+
+```
+
+## What ive learned 
+## What I've Learned
+
+**Database**
+- **JDBC connections:** To talk to a database, we first need a connection via JDBC, and the same standard works for more than just SQLite.
+- **Schema design:** The schema defines the rules and structure of the database: which tables exist, their columns/fields, and their constraints. We can also seed default data (like categories) directly in it.
+- **Startup order:** Always initialise the database and schema before starting the server.
+- **The DAO pattern & interfaces:** Coding against the interface (e.g. `ExpenseDAO`) instead of the concrete class (`ExpenseDAODb`) means that if I ever switch from SQLite to PostgreSQL, I only have to write a new class implementing the interface—nothing in the controllers has to change.
+- **Why interfaces clicked:** An interface is a contract that guarantees any class implementing it will provide all of the methods defined in it.
+
+**Classes**
+- **What is a class:** I used to get confused when people said a class is a "representation of something real." In this project, it finally clicked, our model classes (`User`, `Expense`, `Category`) represent the rows of our database tables.
+- **Attributes as columns:** The class attributes mirror the fields/columns of those tables. For example, our `User` table stores details like name and email (along with login credentials), and the `User` class holds those exact attributes so Java can pass a row around as an object.
+
+**Server & HTTP Flow**
+- **No JSON serialization/deserialization needed (SSR):** With server-side rendering in Thymeleaf, Java doesn't send raw JSON back and forth. Instead, Thymeleaf calls getter methods on our Java objects directly to fill in placeholders inside the HTML templates before sending the finished page to the browser.
+- **Why login uses `POST` instead of `GET`:** A `GET` request puts data right in the URL (visible in browser history and server logs). A `POST` request sends the form data inside the HTTP request body as `application/x-www-form-urlencoded` key-value pairs, which Javalin lets us read cleanly with `ctx.formParam(...)`.
+- **The login process:**
+    1. The user submits their credentials from the login form.
+    2. The controller reads the form data and checks it against the database via the `UserDAO`.
+    3. If valid, the server stores the user in the session and redirects to `/expense`, where their expenses are fetched using the user's ID (linked via a foreign key in SQLite).
+- **`JSESSIONID` & cookies:** When a session starts, the server sends back a `JSESSIONID` cookie—basically a session key. On every request after that, the browser automatically attaches that cookie so the server knows which logged-in user is making the request.

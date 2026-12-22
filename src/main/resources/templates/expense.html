@@ -9,10 +9,8 @@
 <h1 th:text="'Welcome, ' + ${email}">Welcome</h1>
 
 <nav>
-    <p>
-        <a th:href="@{/expense/add}">Add Expense</a> |
-    </p>
-    <form th:action="@{/logout}" method = "post">
+    <a th:href="@{/expense/add}">Add Expense</a>
+    <form th:action="@{/logout}" method="post">
         <button type="submit">Logout</button>
     </form>
 </nav>
@@ -26,7 +24,7 @@
     <tr>
         <th>Date</th>
         <th>Description</th>
-        <th>Category ID</th>
+        <th>Category</th>
         <th>Amount</th>
         <th>Action</th>
     </tr>
@@ -35,7 +33,7 @@
     <tr th:each="expense : ${expenses}">
         <td th:text="${expense.date}">2026-12-21</td>
         <td th:text="${expense.description}">Lunch</td>
-        <td th:text="${expense.categoryId}">1</td>
+        <td th:text="${categoryNames.getOrDefault(expense.categoryId, 'Unknown')}">Food & Groceries</td>
         <td th:text="${#numbers.formatDecimal(expense.amount, 1, 2)}">50.00</td>
         <td>
             <form th:action="@{/expense/{id}/delete(id=${expense.id})}" method="post">

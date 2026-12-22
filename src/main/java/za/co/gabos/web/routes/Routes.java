@@ -2,6 +2,8 @@ package za.co.gabos.web.routes;
 
 import io.javalin.Javalin;
 import za.co.gabos.persistance.Database;
+import za.co.gabos.persistance.categoryPersistance.CategoryDAO;
+import za.co.gabos.persistance.categoryPersistance.CategoryDAODb;
 import za.co.gabos.persistance.expensePersistance.ExpenseDAO;
 import za.co.gabos.persistance.expensePersistance.ExpenseDAODb;
 import za.co.gabos.persistance.userPersistance.UserDAO;
@@ -22,9 +24,10 @@ public class Routes {
     public static void configure(Javalin app, Database db){
         UserDAO userDao = new UserDAODb(db);
         ExpenseDAO expenseDao = new ExpenseDAODb(db);
+        CategoryDAO categoryDao = new CategoryDAODb(db);
 
         LoginController loginController = new LoginController(userDao);
-        ExpensesController expensesController = new ExpensesController(expenseDao);
+        ExpensesController expensesController = new ExpensesController(expenseDao, categoryDao);
         RegisterController registerController = new RegisterController(userDao);
 
         app.get("/", ctx -> ctx.redirect(LOGIN_PAGE));
