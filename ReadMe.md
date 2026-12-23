@@ -17,6 +17,8 @@ Make use of MVC pattern, understanding server side generation with the help of t
 * **Build Tool:** Maven
 * **Testing:** JUnit 5 & JavalinTest
 
+
+
 ## File Structure
 ```
 .
@@ -117,3 +119,43 @@ Make use of MVC pattern, understanding server side generation with the help of t
 **Deployment**
 * Deployment requires an environment variable for the port number. Cloud servers that host a `.jar` dynamically assign a port, so for the program to catch it, we have to read it from an environment variable.
 * An environment variable is a `KEY=VALUE` pair on the OS, so when the cloud host injects the `PORT` value into the container's Alpine Linux OS (running Eclipse Temurin Java 21), `App.java` maps it to `PORT` and falls back to `5050` locally.
+
+## How to Run
+
+### Prerequisites
+- **Java 21** (if running locally with Maven)
+- **Maven**
+- **Docker** & **Make** (recommended)
+
+### Option 1: Docker + Makefile (Recommended)
+1. Clone the repository:
+   git clone https://github.com/David-S-Phillip/Expense_Tracker.git
+   cd Expense_Trackers
+
+2. Create a local data folder for Sqlite persistance
+Don't stress about -p we pushing p, it just means if the data folder is already created just skip it.
+```bash
+mkdir -p data
+```
+
+3. Build and run the container with one command:
+```bash 
+ make run
+```
+4. Open your browser and go to http://localhost:5050
+
+### Option 2
+1. Package the project and create a .jar file
+```bash
+mvn clean package -DskipTests
+```
+
+2. Run the .jar file in terminal 
+```bash
+java -jar target/expense-tracker.jar
+```
+
+3. Open http://localhost:5050 in your browser.
+
+
+
