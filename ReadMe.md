@@ -85,8 +85,6 @@ Make use of MVC pattern, understanding server side generation with the help of t
 └── RoutesTest.java
 
 ```
-
-## What ive learned 
 ## What I've Learned
 
 **Database**
@@ -109,3 +107,13 @@ Make use of MVC pattern, understanding server side generation with the help of t
     3. If valid, the server stores the user in the session and redirects to `/expense`, where their expenses are fetched using the user's ID (linked via a foreign key in SQLite).
 - **`JSESSIONID` & cookies:** When a session starts, the server sends back a `JSESSIONID` cookie—basically a session key. On every request after that, the browser automatically attaches that cookie so the server knows which logged-in user is making the request.
 - **Dependency injection (constructor injection):** Instead of controllers creating their own `new ExpenseDAODb()` inside the class, I pass the DAO interfaces in through the constructor. That keeps the classes loosely coupled and makes them much easier to test or swap out later.
+
+**Docker and Makefile**
+* I never knew the real reason for a `Makefile`, but now it makes sense: it's a way to run long, complicated terminal commands—like Docker commands—in one simple command (e.g., `make run`, which chains together building the JAR, building the Docker image, and running that image in a container). I also learned why we use `$(...)` variable placeholders instead of repeating values everywhere.
+* Docker sets up the environment in which my `.jar` runs reliably—unless there are compilation errors, missing dependencies, or Claude messed up my code and Gemini is angry and doesn't want to talk anymore.
+* When working with databases, I found out that a Docker container's filesystem is **ephemeral**—yes, premium English. Basically, when a new container starts, the database is fresh with no entries; while it's running (and even if you stop it), it holds that data, but once the container is removed/deleted, all the information disappears.
+* I learned we can mount a **volume**: create a folder named `data`, put the database file inside it, and use `-v` in the `docker run` command to link `./data` on the host machine to `/app/data` inside the container. That way, we can use existing data and persist new entries without losing them across container restarts.
+
+**Deployment**
+* Deployment requires an environment variable for the port number. Cloud servers that host a `.jar` dynamically assign a port, so for the program to catch it, we have to read it from an environment variable.
+* An environment variable is a `KEY=VALUE` pair on the OS, so when the cloud host injects the `PORT` value into the container's Alpine Linux OS (running Eclipse Temurin Java 21), `App.java` maps it to `PORT` and falls back to `5050` locally.
