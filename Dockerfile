@@ -11,6 +11,7 @@ RUN mvn clean package -DskipTests
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 # we copy the already build .jar from stage one, the location is in /app/target/.jar name and we rename it to app.jar
+RUN mkdir -p /app/data
 COPY --from=build /app/target/expense-tracker.jar app.jar
 EXPOSE 5050
 ENTRYPOINT ["java", "-jar", "app.jar"]
