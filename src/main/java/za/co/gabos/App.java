@@ -12,10 +12,13 @@ import za.co.gabos.web.routes.Routes;
  * start the thymeleaf engine
  * we tell it where the HTML files are located 'resolver.setPrefix' --> tells thymeleaf to look inside src/main/resources/ folder
  * After creating the paths we hand it to the thymeleaf engine
+ * If we run the docker image inside the container, the database starts fresh, why because a docker container file system is ephemeral --> it clears ones the container closes
+ * We can however link it by creating a volume and using the make file to link a database to the container, that way when we persist data while running inside the docker container that data will be saved on the laptop and visa versa for retrieving information.
  */
 public class App {
     private final Javalin server;
-    private final Database db = new Database("jdbc:sqlite:expense_tracker.db");
+//    private final Database db = new Database("jdbc:sqlite:expense_tracker.db");
+    private final Database db = new Database("jdbc:sqlite:data/expense_tracker.db");
 
     /**
      * Starts the Thymeleaf engine
