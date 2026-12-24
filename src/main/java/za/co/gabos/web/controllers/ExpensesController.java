@@ -50,7 +50,7 @@ public class ExpensesController {
         }
 
         ctx.render("expense.html", Map.of(
-                "email", currentUser.getEmail(),
+                "name", currentUser.getName(),
                 "expenses", expenses,
                 "categoryNames", categoryNames
         ));

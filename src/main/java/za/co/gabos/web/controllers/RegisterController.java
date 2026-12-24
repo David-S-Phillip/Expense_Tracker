@@ -20,6 +20,8 @@ public class RegisterController {
     }
 
     public void register(Context ctx) {
+        String name = ctx.formParam("name");
+        String surname = ctx.formParam("surname");
         String email = ctx.formParam("email");
         String password = ctx.formParam("password");
 
@@ -34,7 +36,7 @@ public class RegisterController {
             return;
         }
 
-        User newUser = new User(email, password);
+        User newUser = new User(name, surname, email, password);
         userDAO.createUser(newUser);
 
         ctx.redirect("/login");
