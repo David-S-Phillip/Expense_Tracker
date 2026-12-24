@@ -29,14 +29,16 @@ public class UserDAODb implements UserDAO {
     @Override
     public User createUser(User user) {
         String sql = """
-                        INSERT INTO users(email, password) VALUES(?,?)
+                        INSERT INTO users(name, surname, email, password) VALUES(?, ?, ?, ?)
                 """;
 
         try (Connection conn = this.db.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            stmt.setString(1, user.getEmail());
-            stmt.setString(2, user.getPassword());
+            stmt.setString(1, user.getName());
+            stmt.setString(2, user.getSurname());
+            stmt.setString(3, user.getEmail());
+            stmt.setString(4, user.getPassword());
             stmt.executeUpdate();
 
             try (ResultSet generatedKeys = stmt.getGeneratedKeys()) {
@@ -59,7 +61,7 @@ public class UserDAODb implements UserDAO {
     @Override
     public Optional<User> findByEmail(String email) {
         String sql = """
-                SELECT id, email, password FROM users WHERE email = ?
+                SELECT name, surname, id, email, password FROM users WHERE email = ?
                 """;
 
         try (Connection conn = this.db.getConnection();
@@ -71,6 +73,8 @@ public class UserDAODb implements UserDAO {
                 if (rs.next()) {
                     User user = new User(
                             rs.getInt("id"),
+                            rs.getString("name"),
+                            rs.getString("surname"),
                             rs.getString("email"),
                             rs.getString("password")
                     );
