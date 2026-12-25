@@ -50,7 +50,7 @@ public class LoginControllerTest {
      */
     @Test
     void login_whenPasswordIsWrong() {
-        User fakeUser = new User(1, "david@example.com", "correctPassword");
+        User fakeUser = new User(1,"david","ferb", "david@example.com", "correctPassword");
         when(ctx.formParam("email")).thenReturn("david@example.com");
         when(ctx.formParam("password")).thenReturn("wrongPassword");
         when(userDAO.findByEmail("david@example.com")).thenReturn(Optional.of(fakeUser));
@@ -68,7 +68,7 @@ public class LoginControllerTest {
     @Test
     void login_whenCredentialsMatch_savesUserToSessionAndRedirects() {
         // Arrange
-        User fakeUser = new User(1, "david@example.com", "correctPassword");
+        User fakeUser = new User(1,"userName","userSurname", "david@example.com", "correctPassword");
         when(ctx.formParam("email")).thenReturn("david@example.com");
         when(ctx.formParam("password")).thenReturn("correctPassword");
         when(userDAO.findByEmail("david@example.com")).thenReturn(Optional.of(fakeUser));
