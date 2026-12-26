@@ -39,7 +39,7 @@ class ExpenseControllerTest {
 
     @Test
     void viewWhenUserLoggedInRendersExpensePage() {
-        User fakeUser = new User(1, "david@example.com", "secret123");
+        User fakeUser = new User(1,"david","ferb", "david@example.com", "secret123");
         when(ctx.sessionAttribute("user")).thenReturn(fakeUser);
         when(expenseDao.findByUserId(1)).thenReturn(List.of());
         when(categoryDao.findAll()).thenReturn(List.of());

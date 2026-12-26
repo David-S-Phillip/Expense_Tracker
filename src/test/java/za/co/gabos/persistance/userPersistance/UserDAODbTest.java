@@ -47,7 +47,7 @@ public class UserDAODbTest {
     @DisplayName("Persist a user to the database")
     @Test
     public void addUserToDB(){
-        User user = new User("testUser@Gmail.com","testPassword123");
+        User user = new User("userName","userSurname","testUser@Gmail.com","testPassword123");
         User persistedUser = DAO.createUser(user);
 
         assertEquals("testUser@Gmail.com", persistedUser.getEmail());
@@ -62,10 +62,12 @@ public class UserDAODbTest {
     @Test
     public void addMultipleUsersToDB(){
         for (int i = 1; i <=5; i++){
+            String name = "userName" + i;
+            String surname = "userSurname" + i;
             String email = "user" + i + "@gmail.com";
             String password = "password" + i;
 
-            User created = DAO.createUser(new User(email, password));
+            User created = DAO.createUser(new User(name, surname, email, password));
 
             assertEquals(i, created.getId());
             assertEquals(email, created.getEmail());
@@ -78,7 +80,7 @@ public class UserDAODbTest {
     @DisplayName("Database overwrites pre-assigned user ID upon persistence")
     @Test
     public void createUserOverwritesPreAssignedId() {
-        User userWithFakeId = new User(999, "customid@gmail.com", "password123");
+        User userWithFakeId = new User(999, "userName", "userSurname","customid@gmail.com", "password123");
         User persistedUser = DAO.createUser(userWithFakeId);
 
         assertNotEquals(999, persistedUser.getId(), "DAO should not keep the caller-supplied ID");

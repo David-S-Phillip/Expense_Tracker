@@ -54,10 +54,12 @@ class RegisterControllerTest {
      */
     @Test
     void registerWithExistingEmailShowsError() {
+        when(ctx.formParam("name")).thenReturn("userExistsName");
+        when(ctx.formParam("surname")).thenReturn("userExistsSurname");
         when(ctx.formParam("email")).thenReturn("david@test.com");
         when(ctx.formParam("password")).thenReturn("secret");
         when(userDAO.findByEmail("david@test.com"))
-                .thenReturn(Optional.of(new User("david@test.com", "oldpass")));
+                .thenReturn(Optional.of(new User("userExistsName", "userExistsSurname", "david@test.com", "oldpass")));
 
         controller.register(ctx);
 
@@ -72,6 +74,8 @@ class RegisterControllerTest {
      */
     @Test
     void registerWithValidNewUserSavesAndRedirects() {
+        when(ctx.formParam("name")).thenReturn("userName");
+        when(ctx.formParam("surname")).thenReturn("userSurname");
         when(ctx.formParam("email")).thenReturn("new@test.com");
         when(ctx.formParam("password")).thenReturn("secret");
         when(userDAO.findByEmail("new@test.com")).thenReturn(Optional.empty());

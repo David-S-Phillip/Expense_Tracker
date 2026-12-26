@@ -12,13 +12,13 @@ public class UserTest {
 
     @BeforeEach
     public void setUp(){
-        user1 = new User("testUser1@gmail.com","123Password");
+        user1 = new User("userName","userSurname","testUser1@gmail.com","123Password");
     }
 
     @Test
     public void userEmailNullTest(){
         assertThrows(IllegalArgumentException.class, () -> {
-            new User(null, "passsword123");
+            new User("userName","userSurname",null ,"passsword123");
         });
     }
 

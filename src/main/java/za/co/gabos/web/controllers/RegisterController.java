@@ -24,8 +24,8 @@ public class RegisterController {
         String surname = ctx.formParam("surname");
         String email = ctx.formParam("email");
         String password = ctx.formParam("password");
-
-        if (email == null || email.isBlank() || password == null || password.isBlank()) {
+        // is there a way for us to tell the user e.g thymeleaf what field is empty or null instead of generic sentence
+        if (name == null || name.isEmpty() || surname == null || surname.isEmpty() || email == null || email.isBlank() || password == null || password.isBlank()) {
             ctx.render("register.html", Map.of("error", "Email and password are required"));
             return;
         }

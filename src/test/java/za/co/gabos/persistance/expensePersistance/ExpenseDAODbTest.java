@@ -32,7 +32,7 @@ public class ExpenseDAODbTest {
         db.initializeDatabase();
 
         UserDAO userDao = new UserDAODb(db);
-        testUser = userDao.createUser(new User("David", "david@example.com"));
+        testUser = userDao.createUser(new User("userName","userSurname", "david@example.com","secret123"));
 
         expenseDao = new ExpenseDAODb(db);
     }
