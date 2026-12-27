@@ -11,27 +11,32 @@
 <main class="auth-container">
     <h1>Create Account</h1>
 
-    <p class="error" th:if="${error}" th:text="${error}"></p>
+<!-- This is for if the email is already register e.g saved in the database   -->
+    <p class="error" th:if="${error != null}" th:text="${error}"></p>
 
     <form action="/register" method="post">
         <div class="form-group">
             <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="First name" required>
+            <input type="text" id="name" name="name" placeholder="First name" th:value="${name}">
+            <p class="error" th:if="${errors != null and errors.containsKey('name')}" th:text="${errors.get('name')}"></p>
         </div>
 
         <div class="form-group">
             <label for="surname">Surname</label>
-            <input type="surname" id="surname" name="surname" placeholder="Last name" required>
+            <input type="surname" id="surname" name="surname" placeholder="Last name" th:value="${surname}">
+            <p class="error" th:if="${errors != null and errors.containsKey('surname')}" th:text="${errors.get('surname')}"></p>
         </div>
 
         <div class="form-group">
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            <input type="email" id="email" name="email" placeholder="you@example.com" th:value="${email}">
+            <p class="error" th:if="${errors != null and errors.containsKey('email')}" th:text="${errors.get('email')}"></p>
         </div>
 
         <div class="form-group">
             <label for="password">Password</label>
-            <input type="password" id="password" name="password" placeholder="Enter password" required>
+            <input type="password" id="password" name="password" placeholder="Enter password" >
+            <p class="error" th:if="${errors != null and errors.containsKey('password')}" th:text="${errors.get('password')}"></p>
         </div>
 
         <button type="submit">Register</button>

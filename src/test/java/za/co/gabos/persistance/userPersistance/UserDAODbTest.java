@@ -91,6 +91,13 @@ public class UserDAODbTest {
         assertEquals(1, retrieved.get().getId());
     }
 
+    /**
+     * Creating a new user in the database does a normal String password become hashed
+     */
+    void hashedPasswordGetsSaved(){
+
+    }
+
 
 
 
