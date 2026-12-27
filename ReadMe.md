@@ -120,6 +120,14 @@ Make use of MVC pattern, understanding server side generation with the help of t
 * Deployment requires an environment variable for the port number. Cloud servers that host a `.jar` dynamically assign a port, so for the program to catch it, we have to read it from an environment variable.
 * An environment variable is a `KEY=VALUE` pair on the OS, so when the cloud host injects the `PORT` value into the container's Alpine Linux OS (running Eclipse Temurin Java 21), `App.java` maps it to `PORT` and falls back to `5050` locally.
 
+**Form Validation & UX**
+- **Preserving user input on validation failure:** Yes—when registration fails validation, re-rendering the template wipes the form unless we explicitly send the submitted values back. The controller passes `name`, `surname`, and `email` back in the model map and binds them with `th:value` in `register.html`. The `password` field is intentionally **never** sent back for security reasons.
+- **Server-side validation instead of HTML `required`:** HTML attributes like `required` only run in the browser and can be bypassed (e.g., via DevTools or `curl`). Instead, the controller validates every field on the backend after the `POST` request arrives, builds field-specific error messages, and re-renders `register.html` with those messages placed directly under each matching input.
+- **Why use a `HashMap` for Thymeleaf errors?** A `Map<String, String>` lets us collect **multiple** field-specific errors in a single pass (key = field name like `"email"`, value = error message). In Thymeleaf, we check `${errors != null and errors.containsKey('email')}` and display `${errors.get('email')}` right under that field—rather than showing one generic error banner at the top of the page.
+
+## Known Bugs / Backlog
+- [ ] **Email format validation:** Relying on the browser's `type="email"` input only enforces basic client-side checks (like requiring an `@`) and stalls form submission without showing a custom app error. **Planned fix:** Add `novalidate` to the `<form>` tag and validate email format on the server inside `RegisterController` (using regex or a validator) so invalid emails render inside the existing `errors` map.
+
 ## How to Run
 
 ### Prerequisites
