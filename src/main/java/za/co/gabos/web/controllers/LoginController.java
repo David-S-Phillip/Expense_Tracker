@@ -3,6 +3,7 @@ import io.javalin.http.Handler;
 import za.co.gabos.persistance.userPersistance.UserDAO;
 import za.co.gabos.persistance.userPersistance.UserDAODb;
 import io.javalin.http.Context;
+import za.co.gabos.security.PasswordHasher;
 import za.co.gabos.user.User;
 
 import java.util.Map;
@@ -48,7 +49,7 @@ public class LoginController {
             return;
         }
 
-        if (user.isPresent() && user.get().getPassword().equals(password)) {
+        if (user.isPresent() && PasswordHasher.verification(password, user.get().getPassword())) {
             ctx.sessionAttribute("user", user.get());
             ctx.redirect("/expense");
         } else{
