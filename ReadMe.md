@@ -9,6 +9,9 @@ Make use of MVC pattern, understanding server side generation with the help of t
 
 > **Security Note (V1):** In V1, data is persisted in plain text so anyone inspecting the database can see your username and password. **Please do not use your real credentials!** Password hashing is planned for V1.1.
 
+
+> **Security Note (V1.1):** Implemented the jBCrypt library that handles hashing passwords and persisting it into the database  **Please do not use your real credentials!** Password hashing has been achieved, but due to recent events even my little program might be at risk and i don't have insurance.
+
 ## Tech Stack
 * **Language:** Java
 * **Web Framework:** Javalin
@@ -16,6 +19,7 @@ Make use of MVC pattern, understanding server side generation with the help of t
 * **Database:** SQLite (JDBC)
 * **Build Tool:** Maven
 * **Testing:** JUnit 5 & JavalinTest
+* **jBCrypt** Hashing + SALT
 
 
 
