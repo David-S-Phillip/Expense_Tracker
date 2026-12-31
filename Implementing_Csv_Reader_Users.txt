@@ -1,0 +1,27 @@
+## Introduction to Csv-Parsing-404
+Hi fellow programmers - this document is my way of practising documenting the process of implementing a new feature in a existing code base #Brownfields on tik.
+
+## The Goal
+Implement a class, that handles reading a .csv file, ensuring only "legitimate" users are taken and added to the current Database.
+
+## Defining the problem
+* What is the purpose of a csv file Reader ?
+	- To take in a csv file, read its information and determine which rows are valid users.
+* How should the structure look like ?
+	- A bunch of methods that do separate stuff ?? -- that way I can test each method separately and all at once under one method that calls all the other created methods.
+
+## CSV Steps
+Lets start from the beginning until the end:
+* Read the csv file -> turn it into a String -> Array[String]
+* Not to read the first column.
+* Filter for valid users -> Columns we need to check: 'name', 'surname', 'email', 'password' -> check if these fields are not null.
+* Need to account for invalid rows, missing words in columns, '..../""" ' inside making a row look like it has more or less fields.
+* Once we have a valid user, user the UserDAO method to persist into the Database and create a legit user object ?
+
+### Edge cases
+* What if a user exists in the current system and in the old csv file ?
+* What if 2 users in the csv file have the same email address but different names and surnames ?
+* How do i ensure all the data is persisted and not lost ?
+
+
+

@@ -1,0 +1,11 @@
+name,surname,email,gender,nickname,password
+Thabo,Mokoena,thabo@example.com,male,T-Bone,sunshine123
+Lerato,Dlamini,lerato@example.com,female,,5f4dcc3b5aa765d61d8327deb882cf99
+Johan,van der Merwe,johan@example.com,male,Joe,5baa61e4c9b93f3f0682250b6cf8331b7ee68fd8
+Aisha,Patel,aisha@example.com,,Ash,5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8
+Sipho,,sipho@example.com,male,,e10adc3949ba59abbe56e057f20f883e
+,Naidoo,priya@example.com,female,Pri,Welcome@2026,plain
+Chris,Jacobs,,,CJ,letmein,plain
+Zanele,Khumalo,zanele@example.com,female,"Zee, the Great",,
+David,Smith,thabo@example.com,male,Dave,qwerty,plain
+Bob, ''''''',,,,,asdasd;'''''

@@ -170,5 +170,13 @@ java -jar target/expense-tracker.jar
 3. Open http://localhost:5050 in your browser.
 
 
-
-//testingasd
+## User migration 
+Wow The expense tracker was such a hit it amassed and amazing amount of users, some users reporting that it made them save almost up to 50% of there monthly expenditure aka they were hit with retrenchments
+But we are allowed to dream.
+I was thinking what would happen if i had to integrate users from a different platform based on the same business principle and boom Blvd expenses were born, due to some business related issues and mergers GABOS international acquired there users and now have to integrate them onto our login database.
+This is a opportunity to ask real business related questions 
+* What happens to the old user's data ? How do we ensure there login information is not lost. 
+* How does there information differ from how we already store data ? Does the csv have similar fields, are there more
+* How are there passwords saved ? does it use hashing and if so how do we "regain" them meaning if they used a different hashing algortithm than ours
+* Most importantly how to make it a convenient experience for the users? 
+* what do we do with duplicates, where someone already has an account on both platforms?

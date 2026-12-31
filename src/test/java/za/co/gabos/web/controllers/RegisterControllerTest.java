@@ -35,15 +35,24 @@ class RegisterControllerTest {
      * Tests if we leave the email part empty or just filled with spaces
      * The response from the server should be an error
      * Will introduce proper error handling later stage
+     * had to change it, bc error handling changed in the register.html form
      */
     @Test
     void registerWithBlankFieldsShowsError() {
+        when(ctx.formParam("name")).thenReturn(null);
+        when(ctx.formParam("surname")).thenReturn("     ");
         when(ctx.formParam("email")).thenReturn("   ");
         when(ctx.formParam("password")).thenReturn("secret");
 
         controller.register(ctx);
 
-        verify(ctx).render("register.html", Map.of("error", "Email and password are required"));
+        Map<String, String> expectedErrors = Map.of(
+                "name", "Name is required",
+                "surname", "Surname is required",
+                "email", "Email is required");
+
+        verify(ctx).render(eq("register.html"),
+                argThat(model -> expectedErrors.equals(model.get("errors"))));
         verify(userDAO, never()).createUser(any(User.class));
     }
 
