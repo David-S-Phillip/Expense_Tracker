@@ -3,7 +3,10 @@ package za.co.gabos.csvParser;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import java.util.Arrays;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Testing if we read a csv file, does it turn into a String.
@@ -25,6 +28,7 @@ public class csvParserTest {
         testParser = new csvParser();
 
         happyRow = "Thabo,Mokoena,thabo@example.com,male,T-Bone,sunshine123";
+
     }
 
     /**
@@ -43,6 +47,48 @@ public class csvParserTest {
         assertEquals("male", happyArray[3]);
         assertEquals("T-Bone", happyArray[4]);
         assertEquals("sunshine123", happyArray[5]);
-
     }
+
+    /**
+     * Should my parseLineToArray method handle spaces, leading spaces and ,,, at the end?
+     * I split it into another method that removes the trailing spaces of each element from the array.
+     * Decided to keep splitting and cleaning the strings separate.
+     * For an arrayList or List, we use get() to access the element index position value
+     */
+    @Test
+    void trimsLeadingAndTrailingSpaces() {
+        String spacedRow = " Thabo , Mokoena , thabo@example.com , male , T-Bone , sunshine123 ";
+        String[] result = testParser.parseLineToArray(spacedRow);
+        List<String> removedSpaces = testParser.removeTrailingSpaces(result);
+        assertEquals(6, removedSpaces.size());
+        assertEquals("Thabo", removedSpaces.get(0));
+        assertEquals("Mokoena", removedSpaces.get(1));
+        assertEquals("thabo@example.com", removedSpaces.get(2));
+        assertEquals("male", removedSpaces.get(3));
+        assertEquals("T-Bone", removedSpaces.get(4));
+        assertEquals("sunshine123", removedSpaces.get(5));
+    }
+
+    /**
+     * Before creating our user we need two things
+     * The minimum size of an array for us to inspect and create a user
+     * The maximum size of an array for it to be considered a valid row
+     * minimum size if 3 because we need  4 arguments to create a User
+     * But because of how the csv is setup since password is the last element the minimum size must be 5
+     * List.of() shorted way of making a list why a list because before our List becomes a user object it will be a ArrayList<String>().
+     */
+    @Test
+    void rowSizeTest(){
+        List<String> validRow = List.of("Thabo", "Mokoena", "thabo@mail.com", "GP", "secret123");
+        assertTrue(testParser.isValidRowSize(validRow));
+
+        // 2. Too short: 4 columns (missing password)
+        List<String> tooShortRow = List.of("Thabo", "Mokoena", "thabo@mail.com", "GP");
+        assertFalse(testParser.isValidRowSize(tooShortRow));
+
+        // 3. Too long: 6 columns (unexpected extra comma)
+        List<String> tooLongRow = List.of("Thabo", "Mokoena", "thabo@mail.com", "GP", "pass", "word");
+        assertFalse(testParser.isValidRowSize(tooLongRow));
+    }
+
 }
